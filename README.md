@@ -28,16 +28,22 @@ The solution consists of three main components:
 - **Middleware:** Retrieves and synchronizes PO data from Acumatica to Smartsheet through a daily scheduled process.
 - **Smartsheet:** Stores and manages PO records, separates completed POs, and provides delivery reports and a centralized monitoring dashboard.
 
-## 3. Data Flow & Implementation
+## 3. System Process Flow
 
-### 3.1 Acumatica Data Configuration
+The following diagram illustrates the end-to-end process, from PO data retrieval in Acumatica to automated data synchronization, PO monitoring, and delivery reporting in Smartsheet.
+
+![System Process Flow](diagram/system-process-flow.png)
+
+## 4. Data Flow & Implementation
+
+### 4.1 Acumatica Data Configuration
 
 - Created a Generic Inquiry to retrieve Purchase Order fulfillment data.
 - Applied a Branch Code filter to retrieve POs associated with the designated warehouse.
 - Configured the Result Grid to include PO Number, PO Status, Inventory ID, Order Quantity, Received Quantity, Open Quantity, and Delivery Dates.
 - Set up a Web Service Endpoint to expose the GI data for external access.
 
-### 3.2 Middleware Integration
+### 4.2 Middleware Integration
 
 - Developed middleware to retrieve PO data from the Acumatica Web Service Endpoint.
 - Configured a daily scheduled job to fetch the latest PO data.
@@ -48,7 +54,7 @@ The solution consists of three main components:
   - Existing records were updated only when either quantity changed.
   - Records without quantity changes were skipped.
 
-### 3.3 Smartsheet Data Management
+### 4.3 Smartsheet Data Management
 
 - Created a main sheet named **PO Status Monitoring** to store incoming PO data.
 - Configured Smartsheet automation to check PO completion whenever new data was added or existing data changed.
@@ -56,7 +62,7 @@ The solution consists of three main components:
   - Open Quantity > 0: The PO remains in active monitoring.
   - Open Quantity = 0: The completed PO is moved to **PO Status Closed**.
 
-### 3.4 Reports & Dashboard
+### 4.4 Reports & Dashboard
 
 Used **PO Status Monitoring** as the main data source for several delivery-based reports:
 
@@ -67,7 +73,7 @@ Used **PO Status Monitoring** as the main data source for several delivery-based
 
 Combined these reports into a central Smartsheet dashboard, allowing the Warehouse and Procurement Teams to monitor inbound deliveries from one place.
 
-## 4. Data Fields
+## 5. Data Fields
 
 | Field | Description |
 |---|---|
@@ -79,7 +85,7 @@ Combined these reports into a central Smartsheet dashboard, allowing the Warehou
 | Open Quantity | Remaining quantity expected from the vendor |
 | Delivery Dates | Expected delivery dates |
 
-## 5. Outcome
+## 6. Outcome
 
 - Automated daily synchronization of PO data from Acumatica to Smartsheet.
 - Better visibility of incoming inventory and vendor delivery schedules.
@@ -88,7 +94,7 @@ Combined these reports into a central Smartsheet dashboard, allowing the Warehou
 - Delivery-based reports to help the Warehouse Team prepare for incoming goods.
 - A centralized dashboard supporting daily inbound delivery monitoring for Warehouse and Procurement.
 
-## 6. My Contribution
+## 7. My Contribution
 
 - Analyzed Warehouse and Procurement requirements for inbound PO monitoring.
 - Designed the Acumatica Generic Inquiry and Web Service Endpoint for PO data retrieval.
